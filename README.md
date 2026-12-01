@@ -22,7 +22,7 @@ package adds schema and document transformers that read your
   merged with the global options the same way as FSharp.SystemTextJson
   (`WithOverrideMembers` and `MapFormat` are not supported)
 
-The package targets .NET 10 and OpenAPI 3.1.
+The package targets .NET 11 (Microsoft.AspNetCore.OpenApi 11, Microsoft.OpenApi 3) and OpenAPI 3.1. Use version 1.x on .NET 10.
 
 ## Install
 

@@ -8,7 +8,7 @@ description: Use when an ASP.NET Core app with F# types serialized by FSharp.Sys
 `Microsoft.AspNetCore.OpenApi` describes F# types as plain .NET classes. The
 package `SelectView.FSharp.SystemTextJson.OpenApi` adds schema and document
 transformers that read your `JsonFSharpOptions`, so the OpenAPI schema
-describes the JSON that FSharp.SystemTextJson writes. Requirements: .NET 10,
+describes the JSON that FSharp.SystemTextJson writes. Requirements: .NET 11,
 OpenAPI 3.1.
 
 ## Set up

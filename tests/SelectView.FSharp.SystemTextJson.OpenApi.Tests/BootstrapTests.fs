@@ -21,28 +21,14 @@ type Shape =
   | Square of side: float
 
 let private createApp () =
-  task {
-    let builder = WebApplication.CreateBuilder()
-    builder.WebHost.UseTestServer() |> ignore
-    builder.Services.AddRouting().AddGiraffe().AddEndpointsApiExplorer() |> ignore
-    builder.Services.AddOpenApiForSystemTextJson(fsharpJsonOptions) |> ignore
-
-    let app = builder.Build()
-    app.UseRouting() |> ignore
-
-    app.UseGiraffe [
-      POST [
-        route "/shape" (text "ok")
-        |> addOpenApi (
-          OpenApiConfig(requestBody = RequestBody(typeof<Shape>, contentTypes = [| "application/json" |]))
-        )
-      ]
+  createConfiguredOpenApiApp fsharpJsonOptions [
+    POST [
+      route "/shape" (text "ok")
+      |> addOpenApi (
+        OpenApiConfig(requestBody = RequestBody(typeof<Shape>, contentTypes = [| "application/json" |]))
+      )
     ]
-    |> ignore
-
-    app.MapOpenApi("/openapi/{documentName}.json") |> ignore
-    return app
-  }
+  ]
 
 [<Fact>]
 let ``AddOpenApiForSystemTextJson describes the JSON that the configured serializer writes`` () : Task =

@@ -91,10 +91,7 @@ module internal OpenApiSchemaHelpers =
       raise (System.Text.Json.JsonException(message))
 
   let makeConstEnumSchema (value: string) =
-    let enumValue =
-      match JsonValue.Create(value) with
-      | null -> failwith "Failed to create enum value JSON node."
-      | createdValue -> createdValue :> JsonNode
+    let enumValue = JsonValue.Create(value) :> JsonNode
 
     OpenApiSchema(
       Type = Nullable(JsonSchemaType.String),
