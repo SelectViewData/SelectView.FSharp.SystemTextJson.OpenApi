@@ -27,6 +27,11 @@ type RequiredSkippableRecord = {
   Value: Skippable<string>
 }
 
+type NullableValueRecord = {
+  At: System.DateTime System.Nullable
+  Count: int System.Nullable
+}
+
 let private endpoints: Endpoint list = [
   POST [
     route "/record-sample" (text "ok")
@@ -70,6 +75,15 @@ let private requiredSkippableEndpoints: Endpoint list = [
       OpenApiConfig(
         requestBody = RequestBody(typeof<RequiredSkippableRecord>, contentTypes = [| "application/json" |])
       )
+    )
+  ]
+]
+
+let private nullableValueEndpoints: Endpoint list = [
+  POST [
+    route "/nullable-value" (text "ok")
+    |> addOpenApi (
+      OpenApiConfig(requestBody = RequestBody(typeof<NullableValueRecord>, contentTypes = [| "application/json" |]))
     )
   ]
 ]
@@ -175,4 +189,22 @@ let ``JsonRequired keeps a Skippable record field required`` () : Task = task {
   |> Seq.contains "value"
   |> _.Should().BeTrue()
   |> ignore
+}
+
+[<Fact>]
+let ``Nullable value type record fields allow null`` () : Task = task {
+  let! builtIn =
+    fetchOpenApiJson (fun () -> createConfiguredOpenApiApp fsharpJsonOptions nullableValueEndpoints)
+
+  let schema =
+    getSchemaForPath builtIn "/nullable-value" |> expandSchemaRefs builtIn
+
+  let properties = schema["properties"] :?> JsonObject
+
+  let typesOf (name: string) =
+    let property = properties[name] :?> JsonObject
+    property["type"] |> nonNull |> _.ToJsonString()
+
+  %(typesOf "at").Should().Be("""["null","string"]""")
+  %(typesOf "count").Should().Be("""["null","integer"]""")
 }
