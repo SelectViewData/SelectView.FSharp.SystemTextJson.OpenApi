@@ -64,7 +64,9 @@ Then also add `fsOptions` to
 `Microsoft.AspNetCore.Http.Json.JsonOptions`, and add the two document
 transformers last: `UnionCaseComponentsDocumentTransformer()` gives one
 component for each union case, and `NullableEnumDocumentTransformer()` fixes
-nullable enums.
+nullable enums. On .NET 11 the `JsonOptions` step is required: without
+`JsonFSharpConverter` there, System.Text.Json cannot describe `Skippable<T>` and
+the document fails to generate.
 
 ## Agent skill
 

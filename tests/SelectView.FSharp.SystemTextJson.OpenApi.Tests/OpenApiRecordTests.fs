@@ -174,10 +174,8 @@ let ``JsonObject record field allows arbitrary object properties`` () : Task = t
 
 [<Fact>]
 let ``JsonRequired keeps a Skippable record field required`` () : Task = task {
-  let fsOptions = fsharpJsonOptions
-
   let! builtIn =
-    fetchOpenApiJson (fun () -> createConfiguredOpenApiApp fsOptions requiredSkippableEndpoints)
+    fetchOpenApiJson (fun () -> createConfiguredOpenApiApp fsharpJsonOptions requiredSkippableEndpoints)
 
   let schema =
     getSchemaForPath builtIn "/required-skippable" |> expandSchemaRefs builtIn
