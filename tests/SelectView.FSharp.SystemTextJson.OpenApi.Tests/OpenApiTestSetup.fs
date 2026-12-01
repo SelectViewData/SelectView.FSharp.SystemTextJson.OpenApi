@@ -228,6 +228,22 @@ let createBuiltInOpenApiApp
     return app
   }
 
+let createConfiguredOpenApiApp (fsOptions: JsonFSharpOptions) (endpoints: Endpoint list) =
+  task {
+    let builder = WebApplication.CreateBuilder()
+    builder.WebHost.UseTestServer() |> ignore
+    builder.Services.AddRouting().AddGiraffe().AddEndpointsApiExplorer() |> ignore
+    builder.Services.AddOpenApiForSystemTextJson(fsOptions) |> ignore
+
+    let app = builder.Build()
+
+    app.UseRouting() |> ignore
+    app.UseGiraffe endpoints |> ignore
+    app.MapOpenApi("/openapi/{documentName}.json") |> ignore
+
+    return app
+  }
+
 let shippedTransformersFor (fsOptions: JsonFSharpOptions) : IOpenApiSchemaTransformer list =
   [ OptionSchemaTransformer(fsOptions)
     JsonNodeSchemaTransformer()

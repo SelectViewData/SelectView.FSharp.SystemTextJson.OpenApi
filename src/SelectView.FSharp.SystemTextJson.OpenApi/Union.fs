@@ -436,10 +436,7 @@ type UnionSchemaTransformer(globalFsOptions: JsonFSharpOptions) =
             let enumValues =
               cases
               |> Seq.map (UnionHelpers.getUnionCaseTagValue fsOptions)
-              |> Seq.map (fun v ->
-                match JsonValue.Create(v) with
-                | null -> failwith "Failed to create enum value JSON node."
-                | x -> x :> JsonNode)
+              |> Seq.map (fun v -> JsonValue.Create(v) :> JsonNode)
 
             let enumSchema =
               OpenApiSchema(

@@ -35,7 +35,7 @@ module internal SchemaCopy =
 
     dst.Type <- src.Type
     dst.Format <- src.Format
-    // Microsoft.OpenApi 2.11 treats assigning null as an explicitly configured `const: null`.
+    // Microsoft.OpenApi (2.11 and 3.x) treats assigning null as an explicitly configured `const: null`.
     if not (isNull src.Const) then
       dst.Const <- src.Const
 
